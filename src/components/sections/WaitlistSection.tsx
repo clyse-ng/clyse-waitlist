@@ -98,7 +98,7 @@ export function WaitlistSection() {
               ))}
             </div>
             {/* Input row */}
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-2xl sm:rounded-full bg-black/40 p-1.5">
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-2xl sm:rounded-full bg-black/40 p-1.5">
               <input
                 type="email"
                 value={email}

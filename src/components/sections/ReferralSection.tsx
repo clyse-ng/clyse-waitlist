@@ -197,7 +197,7 @@ export function ReferralSection() {
                   <p className="text-sm font-semibold text-white mb-3">
                     Check your referral link & stats:
                   </p>
-                  <form onSubmit={handleCheckStats} className="flex gap-2">
+                  <form onSubmit={handleCheckStats} noValidate className="flex gap-2">
                     <input
                       type="email"
                       placeholder="Enter registered email"
