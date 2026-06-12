@@ -98,8 +98,20 @@ export default function Countdown() {
 }
 /* ---------------- Section ---------------- */
 export function LiveWaitlistSection() {
-  const counterRef = useCountUp(3498, 1800);
+  const [count, setCount] = useState(3498);
+  const counterRef = useCountUp(count, 1800);
   const { days, hours, minutes, seconds } = useCountdown(LAUNCH_DATE);
+
+  useEffect(() => {
+    fetch("/api/waitlist?countOnly=true")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && typeof data.total === "number") {
+          setCount(data.total);
+        }
+      })
+      .catch((err) => console.error("Error fetching waitlist count:", err));
+  }, []);
 
   return (
     <section className="relative overflow-hidden border-t border-b border-white bg-[#0a0a0a] py-20 sm:py-28">

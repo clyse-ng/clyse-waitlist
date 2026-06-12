@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 const steps = ["Email", "Phone", "Verify"];
 export function WaitlistSection() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const ref = params.get("ref") || params.get("r");
+    if (ref) {
+      sessionStorage.setItem("clyse_referred_by", ref);
+    }
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -17,13 +25,15 @@ export function WaitlistSection() {
     setStatus("submitting");
     setMessage("");
 
+    const referredBy = sessionStorage.getItem("clyse_referred_by") || undefined;
+
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, referredBy }),
       });
 
       const data = await res.json();
@@ -35,6 +45,12 @@ export function WaitlistSection() {
       setStatus("success");
       setMessage(data.message || "Welcome! Check your email for your access details.");
       setEmail("");
+      
+      if (data.user) {
+        localStorage.setItem("clyse_email", data.user.email);
+        localStorage.setItem("clyse_ref_code", data.user.referralCode);
+        window.dispatchEvent(new Event("clyse_signup"));
+      }
     } catch (err: unknown) {
       const error = err as Error;
       setStatus("error");
