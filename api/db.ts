@@ -1,6 +1,5 @@
 import fs from "fs/promises";
 import path from "path";
-import { fileURLToPath } from "url";
 
 export interface WaitlistUser {
   email: string;
@@ -10,10 +9,9 @@ export interface WaitlistUser {
   createdAt: number;
 }
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL_DB_PATH = process.env.VERCEL
   ? "/tmp/waitlist-db.json"
-  : path.resolve(__dirname, "..", "waitlist-db.json");
+  : path.resolve(process.cwd(), "waitlist-db.json");
 
 // Helper to determine if we should use Vercel KV/Redis
 const isKVEnabled = () => {

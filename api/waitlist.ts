@@ -2,7 +2,6 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 import path from "path";
-import { fileURLToPath } from "url";
 import {
   getUserByEmail,
   getUserByReferralCode,
@@ -12,8 +11,7 @@ import {
 } from "./db";
 
 // Load environment variables for local development
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.resolve(__dirname, "..", ".env") });
+dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 const BASE_WAITLIST_COUNT = 0;
 
