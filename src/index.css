@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --color-bg: #0a0a0a;
+  --color-bg-soft: #111111;
+  --color-card: #161616;
+  --color-card-2: #1c1c1c;
+  --color-border: #262626;
+  --color-border-soft: #1f1f1f;
+  --color-accent-purple: #8b5cf6;
+  --color-accent-purple-2: #a78bfa;
+  --color-accent-green: #4ade80;
+  --color-accent-teal: #2dd4bf;
+  --color-accent-orange: #f97316;
+  --color-step-green: #5cb85c;
+  --color-step-teal: #20c9b1;
+  --color-step-purple: #8b2fc9;
+}
+
+html,
+body {
+  background-color: #0a0a0a;
+  color: #fff;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* ---------- Reusable utilities ---------- */
+.font-display {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+}
+
+/* Gradient border CTA button (rainbow ring) */
+.gradient-ring {
+  position: relative;
+  background: linear-gradient(68.25deg,
+      rgba(255, 204, 0, 0.7) 17.65%,
+      rgba(181, 0, 246, 0.7) 86.04%);
+  padding: 7.47px;
+  border-radius: 9999px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gradient-ring:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 40px -10px rgba(168, 85, 247, 0.6);
+}
+
+.gradient-ring::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background: inherit;
+  border-radius: 9999px;
+  filter: blur(14px);
+  opacity: 0.45;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.gradient-ring:hover::before {
+  opacity: 0.75;
+}
+
+/* Rainbow progress bar inside subscription cards */
+.rainbow-bar {
+  background: linear-gradient(90deg,
+      #2eb600 0%,
+      #00ffff 36.54%,
+      #cf00fe 70.68%,
+      #ff00b3 94.72%);
+}
+
+.progress {
+  background: linear-gradient(90deg,
+   #2EB600 0%,
+    #00FFFF 36.54%,
+     #CF00FE 70.68%, #FF00B3 94.72%);
+
+
+}
+
+/* Subtle noise texture for referral section */
+.noise-bg {
+  background-color: #0c0c0c;
+  background-image: radial-gradient(circle at 20% 30%,
+      rgba(40, 40, 40, 0.4) 0,
+      transparent 2px),
+    radial-gradient(circle at 80% 70%, rgba(50, 50, 50, 0.35) 0, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba(30, 30, 30, 0.5) 0, transparent 3px),
+    radial-gradient(circle at 10% 80%, rgba(45, 45, 45, 0.3) 0, transparent 2px),
+    radial-gradient(circle at 90% 20%, rgba(35, 35, 35, 0.4) 0, transparent 2px);
+  background-size: 80px 80px, 60px 60px, 100px 100px, 70px 70px, 90px 90px;
+}
+
+/* Purple glow for sections */
+.purple-glow {
+  background: radial-gradient(ellipse 80% 60% at 50% 100%,
+      rgba(139, 92, 246, 0.25) 0%,
+      rgba(139, 92, 246, 0.08) 40%,
+      transparent 70%);
+}
+
+.purple-glow-top {
+  background: radial-gradient(ellipse 60% 50% at 50% 0%,
+      rgba(139, 92, 246, 0.18) 0%,
+      transparent 60%);
+}
+
+/* Animations */
+@keyframes float-y {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-y-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes bounce-down {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(6px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.animate-float {
+  animation: float-y 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-y-slow 6s ease-in-out infinite;
+}
+
+.animate-bounce-down {
+  animation: bounce-down 1.6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover-lift card */
+.hover-lift {
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 20px 40px -20px rgba(139, 92, 246, 0.25);
+}
+
+/* Floating pill labels around dashboard */
+.float-pill {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.float-pill:hover {
+  transform: translateY(-4px) scale(1.08) rotate(-2deg);
+  background-color: #2a2a2a;
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+/* Smooth nav scroll offset */
+section {
+  scroll-margin-top: 80px;
+}
+
+/* Hide scrollbar for slick look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
