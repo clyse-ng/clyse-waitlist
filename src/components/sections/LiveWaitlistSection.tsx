@@ -98,7 +98,7 @@ export default function Countdown() {
 }
 /* ---------------- Section ---------------- */
 export function LiveWaitlistSection() {
-  const [count, setCount] = useState(3498);
+  const [count, setCount] = useState(0);
   const counterRef = useCountUp(count, 1800);
   const { days, hours, minutes, seconds } = useCountdown(LAUNCH_DATE);
 
