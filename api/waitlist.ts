@@ -8,7 +8,7 @@ import {
   saveUser,
   getTotalCount,
   type WaitlistUser,
-} from "./db";
+} from "./db.js";
 
 // Load environment variables for local development
 dotenv.config({ path: path.resolve(process.cwd(), ".env") });
