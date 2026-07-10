@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 
@@ -21,7 +22,18 @@ const floatingPills = [
   { label: "Apple One", className: "top-1/2 left-0 -translate-x-1/2 -translate-y-1/2" },
 ];
 
+const heroWords = ["clyse", "slice"];
+
 export function HeroSection() {
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setWordIndex((i) => (i + 1) % heroWords.length);
+    }, 2200);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-24 sm:pt-32 sm:pb-32">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -35,7 +47,12 @@ export function HeroSection() {
           </Badge>
           <h1 className="mt-7 max-w-4xl text-[40px] font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
             Get Your{" "}
-            <span className="font-display bg-gradient-to-r from-[#CAE3FF] to-[#7C36D8] bg-clip-text text-transparent">"clyse"</span> of
+            <span
+              key={wordIndex}
+              className="font-display bg-gradient-to-r from-[#CAE3FF] to-[#7C36D8] bg-clip-text text-transparent inline-block animate-fade-up"
+            >
+              "{heroWords[wordIndex]}"
+            </span> of
             <br className="hidden sm:block" /> Subscriptions.
           </h1>
          <p className="mt-6 max-w-xl text-sm text-[#FFFFFF] tracking-tighter font-light sm:text-base">
